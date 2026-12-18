@@ -342,27 +342,36 @@ function draw(){
     grid.appendChild(card);
   });
 
-  // Đội 8 cố định – thêm vào cuối lưới
+  // Đội 8: nếu có cấu hình → thêm vào cuối lưới; nếu trống → random như các đội kia
   const cfg=loadCfg();
-  const card8=document.createElement('div');
-  card8.className='team-card pop';
-  card8.style.animationDelay=`${7*.07}s`;
-  let mem8='';
-  cfg.main.forEach(p=>{
-    if(p.name.trim()) mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;
-  });
-  const activeSubs=(cfg.subs||[]).filter(s=>s.name.trim());
-  if(activeSubs.length){
-    mem8+=`<li class="player-row sub-sep">── Dự bị ──</li>`;
-    activeSubs.forEach(p=>{mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;});
+  const mainPlayers=cfg.main.filter(p=>p.name.trim());
+  let totalTeams=7, t8n=0;
+
+  if(mainPlayers.length>0){
+    // Có cấu hình → thêm card đội 8
+    const card8=document.createElement('div');
+    card8.className='team-card pop';
+    card8.style.animationDelay=`${7*.07}s`;
+    let mem8='';
+    mainPlayers.forEach(p=>{
+      mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;
+    });
+    const activeSubs=(cfg.subs||[]).filter(s=>s.name.trim());
+    if(activeSubs.length){
+      mem8+=`<li class="player-row sub-sep">── Dự bị ──</li>`;
+      activeSubs.forEach(p=>{mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;});
+    }
+    card8.innerHTML=`
+      <div class="team-head">
+        <div class="team-num">8</div>
+        <span class="team-title">Đội 8</span>
+      </div>
+      <ul class="player-list">${mem8}</ul>`;
+    grid.appendChild(card8);
+    totalTeams=8;
+    t8n=mainPlayers.length+(cfg.subs||[]).filter(p=>p.name.trim()).length;
   }
-  card8.innerHTML=`
-    <div class="team-head">
-      <div class="team-num">8</div>
-      <span class="team-title">Đội 8</span>
-    </div>
-    <ul class="player-list">${mem8||'<li class="player-row" style="color:var(--muted);font-style:italic;font-size:.82rem">Chưa cấu hình</li>'}</ul>`;
-  grid.appendChild(card8);
+  // Nếu trống: chỉ 7 đội random, không thêm card đội 8
 
   // Dự bị từ đội random
   const subWrap=document.getElementById('subWrap');
@@ -373,8 +382,10 @@ function draw(){
     subWrap.classList.add('hidden');
   }
 
-  const t8n=cfg.main.filter(p=>p.name.trim()).length+(cfg.subs||[]).filter(p=>p.name.trim()).length;
+  // Cập nhật stats và nhãn theo số đội thực tế
+  document.querySelector('#resultSection .stat-n').textContent=totalTeams;
   document.getElementById('statPlayers').textContent=teams.reduce((s,t)=>s+t.members.length,0)+t8n;
+  document.querySelector('#resultSection .section-label').textContent=`🎯 ${totalTeams} Đội thi đấu`;
   document.getElementById('resultSection').classList.remove('hidden');
   document.getElementById('exportWrap').classList.remove('hidden');
 
