@@ -218,7 +218,7 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
     <div id="resultSection" class="hidden">
       <div class="stats">
         <div class="stat"><div class="stat-n">8</div><div class="stat-l">Tổng đội</div></div>
-        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Người / đội</div></div>
+        <div class="stat"><div class="stat-n" id="statPerTeam">5</div><div class="stat-l">Người / đội</div></div>
         <div class="stat"><div class="stat-n" id="statPlayers">0</div><div class="stat-l">Cầu thủ</div></div>
       </div>
       <div class="legend">
@@ -318,11 +318,20 @@ function draw(){
   const hasTeam8=cfg.main.some(p=>p.name.trim());
   const numTeams=hasTeam8?7:8;
   const teams=Array.from({length:numTeams},(_,i)=>({id:i+1,members:[]}));
+  // CC + PC1 + C2 cho tất cả đội
   for(let i=0;i<numTeams;i++) teams[i].members.push(cc[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(pc1[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(c2[i]);
+  // PC2/LB: 7 đội × 2 = 14 (dùng hết pool); 8 đội × 1 = 8
   for(let i=0;i<numTeams;i++) teams[i].members.push(ext[i]);
-  const sub=ext[numTeams]||null;
+  let sub=null;
+  if(hasTeam8){
+    // 5 người/đội: thêm slot thứ 5 từ ext
+    for(let i=0;i<numTeams;i++) teams[i].members.push(ext[numTeams+i]);
+    sub=ext[numTeams*2]||null;
+  } else {
+    sub=ext[numTeams]||null;
+  }
   teams.forEach(t=>{t.members=shuffle(t.members);});
 
   const grid=document.getElementById('teamsGrid');
@@ -385,6 +394,7 @@ function draw(){
 
   // Cập nhật stats và nhãn theo số đội thực tế
   document.querySelector('#resultSection .stat-n').textContent=totalTeams;
+  document.getElementById('statPerTeam').textContent=hasTeam8?5:4;
   document.getElementById('statPlayers').textContent=teams.reduce((s,t)=>s+t.members.length,0)+t8n;
   document.querySelector('#resultSection .section-label').textContent=`🎯 ${totalTeams} Đội thi đấu`;
   document.getElementById('resultSection').classList.remove('hidden');
