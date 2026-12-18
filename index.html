@@ -248,11 +248,11 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 // ── Data ──
-const CC  = [{n:'Duy Linh',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Hoàng Đức',p:'cc'},{n:'Dũng',p:'cc'},{n:'Trung Trực',p:'cc'},{n:'Hiếu Cá',p:'cc'}];
-const PC1 = [{n:'Định',p:'pc1'},{n:'Nghi',p:'pc1'},{n:'Yeng',p:'pc1'},{n:'Minh Mẫn',p:'pc1'},{n:'Thầy Tuấn',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'Ngọc cọp',p:'pc1'}];
-const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Lãnh',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Đạt đen',p:'c2'}];
-const PC2 = [{n:'Hùng teen',p:'pc2'},{n:'4 Vịt',p:'pc2'},{n:'Hoàng Huy',p:'pc2'},{n:'Công Chức',p:'pc2'},{n:'Xuân Tiến',p:'pc2'},{n:'Linh Koy',p:'pc2'}];
-const LB  = [{n:'Tuấn Bô',p:'lb'},{n:'Khoa',p:'lb'},{n:'Hiếu Raper',p:'lb'}];
+const CC  = [{n:'Nghi',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Hoàng Đức',p:'cc'},{n:'Trung Trực',p:'cc'},{n:'Thầy giáo Ly',p:'cc'},{n:'Hiếu Cá',p:'cc'},{n:'Gia Quý',p:'cc'},{n:'Xuân Tiến',p:'cc'}];
+const PC1 = [{n:'Định',p:'pc1'},{n:'Vinh',p:'pc1'},{n:'Duy Linh',p:'pc1'},{n:'Linh Koy',p:'pc1'},{n:'Dũng',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'LongCa',p:'pc1'},{n:'Nghiêm',p:'pc1'}];
+const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'A Quang',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Đạt đen',p:'c2'},{n:'A Hùng CA',p:'c2'}];
+const PC2 = [{n:'Vũ đệ',p:'pc2'},{n:'Yeng',p:'pc2'},{n:'Thầy Tuấn',p:'pc2'},{n:'Minh Mẫn',p:'pc2'},{n:'Phúc',p:'pc2'},{n:'Ngọc cọp',p:'pc2'},{n:'Hùng teen',p:'pc2'},{n:'Công Chức',p:'pc2'}];
+const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải',p:'lb'},{n:'Lãnh',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'}];
 const LABEL = {cc:'CC',pc1:'PC1',pc2:'PC2',c2:'C2',lb:'LB'};
 const POS = [
   {v:'cc',l:'CC – Chủ công'},{v:'pc1',l:'PC1 – Phụ công 1'},
@@ -314,13 +314,15 @@ function draw(){
   btn.classList.add('shake');
 
   const cc=shuffle(CC),pc1=shuffle(PC1),c2=shuffle(C2),ext=shuffle([...PC2,...LB]);
-  const teams=Array.from({length:7},(_,i)=>({id:i+1,members:[]}));
-  for(let i=0;i<6;i++) teams[i].members.push(cc[i]);
-  for(let i=0;i<7;i++) teams[i].members.push(pc1[i]);
-  for(let i=0;i<7;i++) teams[i].members.push(c2[i]);
-  for(let i=0;i<7;i++) teams[i].members.push(ext[i]);
-  teams[6].members.push(ext[7]);
-  const sub=ext[8];
+  const cfg=loadCfg();
+  const hasTeam8=cfg.main.some(p=>p.name.trim());
+  const numTeams=hasTeam8?7:8;
+  const teams=Array.from({length:numTeams},(_,i)=>({id:i+1,members:[]}));
+  for(let i=0;i<numTeams;i++) teams[i].members.push(cc[i]);
+  for(let i=0;i<numTeams;i++) teams[i].members.push(pc1[i]);
+  for(let i=0;i<numTeams;i++) teams[i].members.push(c2[i]);
+  for(let i=0;i<numTeams;i++) teams[i].members.push(ext[i]);
+  const sub=ext[numTeams]||null;
   teams.forEach(t=>{t.members=shuffle(t.members);});
 
   const grid=document.getElementById('teamsGrid');
@@ -343,7 +345,6 @@ function draw(){
   });
 
   // Đội 8: nếu có cấu hình → thêm vào cuối lưới; nếu trống → random như các đội kia
-  const cfg=loadCfg();
   const mainPlayers=cfg.main.filter(p=>p.name.trim());
   let totalTeams=7, t8n=0;
 
