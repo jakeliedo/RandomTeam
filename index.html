@@ -507,15 +507,21 @@ async function exportImage(){
       y:0,
     });
     noAnim.remove();
-    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
     const d=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
-    const downloads=await claude.use('downloads');
+    const filename=`phan-doi-${d}.png`;
+
+    // Thử Claude downloads API (artifact viewer); fallback về <a download> (GitHub Pages…)
+    const downloads=typeof claude!=='undefined'?await claude.use('downloads'):null;
     if(downloads){
-      await downloads.save({filename:`phan-doi-${d}.png`,data:blob});
-      showToast('📷 Đã lưu ảnh thành công!');
+      const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+      await downloads.save({filename,data:blob});
     } else {
-      showToast('Tính năng tải ảnh không khả dụng ở đây.',true);
+      const link=document.createElement('a');
+      link.download=filename;
+      link.href=canvas.toDataURL('image/png');
+      link.click();
     }
+    showToast('📷 Đã lưu ảnh thành công!');
   } catch(e){
     noAnim.remove();
     if(e.code==='declined') showToast('Đã hủy lưu ảnh.');
