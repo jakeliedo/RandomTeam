@@ -7,42 +7,45 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0f172a;--surface:#1e293b;
-  --border:rgba(255,255,255,0.08);--accent:#fbbf24;
+  --bg:#0f172a;--surface:#1e293b;--border:rgba(255,255,255,0.08);--accent:#fbbf24;
   --text:#f1f5f9;--muted:#64748b;
-  --cc:#f87171;--pc1:#60a5fa;--pc2:#a78bfa;--c2:#4ade80;--lb:#facc15;
+  --cc:#f87171;--pc1:#60a5fa;--pc2:#a78bfa;--c2:#4ade80;--lb:#facc15;--danger:#ef4444;
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 
-.hero{background:linear-gradient(135deg,#1e293b 0%,#0a1e4a 100%);text-align:center;padding:48px 24px 36px;border-bottom:1px solid var(--border)}
+/* Hero */
+.hero{background:linear-gradient(135deg,#1e293b 0%,#0a1e4a 100%);text-align:center;padding:48px 24px 36px;border-bottom:1px solid var(--border);position:relative}
 .hero-icon{font-size:4rem;display:block;margin-bottom:12px}
 .hero h1{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:800;background:linear-gradient(90deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
 .hero p{color:var(--muted);font-size:.9rem}
+.btn-gear{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .35s}
+.btn-gear:hover{background:rgba(255,255,255,.18);transform:rotate(70deg)}
 .btn-draw{margin-top:28px;padding:14px 44px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#0f172a;border:none;border-radius:100px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 24px rgba(251,191,36,.35)}
-.btn-draw:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(251,191,36,.55)}
-.btn-draw:active{transform:scale(.97)}
+.btn-draw:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(251,191,36,.55)}
+.btn-draw:active:not(:disabled){transform:scale(.97)}
 .btn-draw.shake{animation:shake .45s ease}
+.btn-draw:disabled{background:linear-gradient(135deg,#374151,#1f2937)!important;color:#6b7280!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
 @keyframes shake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-8deg) scale(.95)}40%{transform:rotate(8deg) scale(1.05)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.lock-hint{margin-top:10px;font-size:.75rem;color:#6b7280}
 
+/* Layout */
 .container{max-width:1100px;margin:0 auto;padding:32px 16px}
 .section-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:16px}
 .divider{border:none;border-top:1px solid var(--border);margin:36px 0}
 
+/* Teams grid */
 .teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-
 .team-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;transition:transform .2s,box-shadow .2s}
 .team-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .team-card.fixed{border-color:var(--accent);background:rgba(251,191,36,.07)}
 .team-card.pop{animation:pop .4s ease both}
 @keyframes pop{from{opacity:0;transform:scale(.88) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
-
 .team-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .team-num{width:32px;height:32px;border-radius:50%;background:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;flex-shrink:0}
 .fixed .team-num{background:var(--accent);color:#0f172a}
 .team-title{font-weight:700;font-size:.95rem}
 .fixed .team-title{color:var(--accent)}
 .badge-fixed{margin-left:auto;font-size:.58rem;font-weight:700;letter-spacing:.5px;color:var(--accent);background:rgba(251,191,36,.15);padding:2px 8px;border-radius:100px;white-space:nowrap}
-
 .player-list{list-style:none}
 .player-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.87rem}
 .player-row+.player-row{border-top:1px solid rgba(255,255,255,.04)}
@@ -52,120 +55,278 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .pc2{color:var(--pc2);background:rgba(167,139,250,.13)}
 .c2{color:var(--c2);background:rgba(74,222,128,.13)}
 .lb{color:var(--lb);background:rgba(250,204,21,.13)}
+.sub-sep{border-top:1px dashed rgba(255,255,255,.14)!important;padding-top:7px!important;margin-top:3px;color:var(--muted);font-size:.65rem;justify-content:center;letter-spacing:1px}
 
+/* Stats & Legend */
 .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:22px}
 .legend-item{display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--muted)}
-
 .stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
 .stat{text-align:center}
 .stat-n{font-size:1.6rem;font-weight:800;color:var(--accent)}
 .stat-l{font-size:.7rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
-
 .sub-wrap{text-align:center;margin-top:28px}
 .sub-card{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:1px dashed rgba(255,255,255,.18);border-radius:100px;font-size:.87rem;color:var(--muted);background:var(--surface)}
 
+/* Export button */
+.export-wrap{text-align:center;margin-top:28px;padding-bottom:16px}
+.btn-export{padding:12px 32px;background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.15);border-radius:100px;font-size:.92rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-export:hover:not(:disabled){background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.btn-export:disabled{opacity:.5;cursor:not-allowed}
+
+/* Capture header */
+.capture-header{display:none;text-align:center;padding:20px 0 12px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.capture-header h2{font-size:1.4rem;font-weight:800;color:var(--accent)}
+.capture-header p{font-size:.8rem;color:var(--muted);margin-top:5px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#182035;border:1px solid rgba(255,255,255,.12);border-radius:20px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;animation:slideUp .25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#182035;z-index:1}
+.modal-header h2{font-size:1rem;font-weight:700}
+.btn-modal-close{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--muted);font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.btn-modal-close:hover{background:rgba(255,255,255,.15);color:var(--text)}
+.modal-body{padding:20px 22px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+/* Auth box */
+.auth-box{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);border-radius:12px;padding:18px}
+.auth-title{font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.auth-row{display:flex;gap:8px}
+.pw-input{flex:1;padding:9px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;min-width:0}
+.pw-input:focus{outline:none;border-color:var(--accent)}
+.btn-auth{padding:9px 16px;background:var(--accent);color:#0f172a;border:none;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn-auth:hover{background:#f59e0b}
+.pw-err{color:var(--danger);font-size:.76rem;margin-top:6px}
+
+/* Post-auth sections */
+.post-auth-section{margin-top:18px}
+.action-btn{width:100%;padding:11px 18px;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:background .2s,transform .15s;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);margin-bottom:8px}
+.action-btn:hover{background:rgba(255,255,255,.1);transform:translateX(2px)}
+.action-btn.unlock{border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.07);color:#4ade80}
+.action-btn.unlock:hover{background:rgba(74,222,128,.12)}
+.action-btn.locked-state{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);color:#f87171}
+.action-btn.locked-state:hover{background:rgba(239,68,68,.12)}
+.action-btn.team8-btn{border-color:rgba(251,191,36,.2);color:var(--muted)}
+.action-btn.team8-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(251,191,36,.07)}
+.action-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* Settings inputs */
+.grp-label{font-size:.66rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.grp-label:first-child{margin-top:0}
+.pi-row{display:flex;gap:8px;margin-bottom:7px;align-items:center}
+.pi-num{font-size:.72rem;color:var(--muted);width:16px;flex-shrink:0;text-align:right}
+.pos-sel{padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.8rem;cursor:pointer;width:138px;flex-shrink:0}
+.pos-sel:focus{outline:none;border-color:var(--accent)}
+.nm-input{flex:1;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.87rem;min-width:0}
+.nm-input:focus{outline:none;border-color:var(--accent)}
+.nm-input::placeholder{color:var(--muted)}
+.btn-save{padding:10px 22px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#0f172a;border:none;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn-save:hover{transform:translateY(-1px)}
+.btn-cancel{padding:10px 18px;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--border);border-radius:10px;font-size:.88rem;cursor:pointer;transition:background .2s}
+.btn-cancel:hover{background:rgba(255,255,255,.12);color:var(--text)}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:100px;font-size:.87rem;font-weight:600;z-index:9999;pointer-events:none;white-space:nowrap;transition:opacity .3s}
+.toast.ok{background:#22c55e;color:#fff}
+.toast.err{background:var(--danger);color:#fff}
+
 .hidden{display:none!important}
 footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;border-top:1px solid var(--border)}
+
+@media(max-width:420px){.pi-row{flex-wrap:wrap}.pos-sel{width:100%}}
 </style>
 </head>
 <body>
 
+<!-- Hero -->
 <div class="hero">
+  <button class="btn-gear" id="btnGear" title="Cài đặt">⚙</button>
   <span class="hero-icon">🏐</span>
   <h1>Bốc Thăm Bóng Chuyền</h1>
   <p>Giải đấu 4-4 &nbsp;·&nbsp; 8 đội thi đấu &nbsp;·&nbsp; Phân đội theo vị trí</p>
   <br>
   <button class="btn-draw" id="btnDraw">🎲 Bốc thăm ngay!</button>
+  <p class="lock-hint hidden" id="lockHint">🔒 Vào ⚙ Cài đặt để mở khóa bốc thăm lại</p>
 </div>
 
-<div class="container">
+<!-- Settings Modal -->
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>⚙ Cài đặt</h2>
+      <button class="btn-modal-close" id="closeSettings">✕</button>
+    </div>
+    <div class="modal-body">
 
-  <p class="section-label">⚡ Đội cố định</p>
-  <div style="max-width:280px;margin:0 auto 36px">
-    <div class="team-card fixed">
-      <div class="team-head">
-        <div class="team-num">8</div>
-        <span class="team-title">Đội 8</span>
-        <span class="badge-fixed">CỐ ĐỊNH</span>
+      <!-- Step 1: Auth -->
+      <div id="authSection">
+        <div class="auth-box">
+          <div class="auth-title">🔐 Xác thực để tiếp tục</div>
+          <div class="auth-row">
+            <input type="password" id="pwInput" class="pw-input" placeholder="Nhập mật khẩu..." maxlength="10" autocomplete="off">
+            <button id="btnAuth" class="btn-auth">Xác nhận</button>
+          </div>
+          <p id="pwErr" class="pw-err hidden">❌ Mật khẩu không đúng!</p>
+        </div>
       </div>
-      <ul class="player-list">
-        <li class="player-row"><span class="pos cc">CC</span>Thầy giáo Ly</li>
-        <li class="player-row"><span class="pos c2">C2</span>A Quang</li>
-        <li class="player-row"><span class="pos pc2">PC2</span>Vũ đệ</li>
-        <li class="player-row"><span class="pos pc2">PC2</span>LongCa</li>
-      </ul>
+
+      <!-- Step 2: Post-auth (shown after correct PW) -->
+      <div id="postAuthSection" class="hidden post-auth-section">
+
+        <!-- Unlock / Lock state button -->
+        <div id="lockActionWrap"></div>
+
+        <hr class="action-divider">
+
+        <!-- Toggle team 8 config -->
+        <button class="action-btn team8-btn" id="btnToggleTeam8">
+          <span>👁</span><span id="team8BtnLabel">Hiện cấu hình Đội 8</span>
+        </button>
+
+        <!-- Team 8 config (hidden by default) -->
+        <div id="team8Config" class="hidden" style="margin-top:14px">
+          <p class="section-label" style="margin-bottom:4px">⚡ Cầu thủ cố định – Đội 8</p>
+          <p style="font-size:.74rem;color:var(--muted);text-align:center;margin-bottom:8px">4 người chính (bắt buộc) · Dự bị có thể để trống</p>
+          <div class="grp-label" style="margin-top:14px">Chính thức</div>
+          <div id="mainInputs"></div>
+          <div class="grp-label">Dự bị (tùy chọn)</div>
+          <div id="subInputs"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:14px">
+            <button class="btn-save" id="saveSettings">💾 Lưu</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelSettings">Đóng</button>
     </div>
   </div>
+</div>
 
-  <div id="resultSection" class="hidden">
-    <hr class="divider">
+<!-- Main -->
+<div class="container">
+  <div id="captureArea" style="background:var(--bg)">
 
-    <div class="stats">
-      <div class="stat"><div class="stat-n">8</div><div class="stat-l">Tổng đội</div></div>
-      <div class="stat"><div class="stat-n">4</div><div class="stat-l">Người / đội</div></div>
-      <div class="stat"><div class="stat-n" id="statPlayers">0</div><div class="stat-l">Cầu thủ</div></div>
+    <div class="capture-header" id="captureHeader">
+      <h2>🏐 Bảng Phân Đội Bóng Chuyền</h2>
+      <p id="captureDate"></p>
     </div>
 
-    <div class="legend">
-      <div class="legend-item"><span class="pos cc">CC</span> Chủ công</div>
-      <div class="legend-item"><span class="pos pc1">PC1</span> Phụ công 1</div>
-      <div class="legend-item"><span class="pos pc2">PC2</span> Phụ công 2</div>
-      <div class="legend-item"><span class="pos c2">C2</span> Chuyền 2</div>
-      <div class="legend-item"><span class="pos lb">LB</span> Libero</div>
+    <!-- Results (all 8 teams shown after draw) -->
+    <div id="resultSection" class="hidden">
+      <div class="stats">
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">Tổng đội</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Người / đội</div></div>
+        <div class="stat"><div class="stat-n" id="statPlayers">0</div><div class="stat-l">Cầu thủ</div></div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="pos cc">CC</span> Chủ công</div>
+        <div class="legend-item"><span class="pos pc1">PC1</span> Phụ công 1</div>
+        <div class="legend-item"><span class="pos pc2">PC2</span> Phụ công 2</div>
+        <div class="legend-item"><span class="pos c2">C2</span> Chuyền 2</div>
+        <div class="legend-item"><span class="pos lb">LB</span> Libero</div>
+      </div>
+      <p class="section-label">🎯 8 Đội thi đấu</p>
+      <div class="teams-grid" id="teamsGrid"></div>
+      <div class="sub-wrap hidden" id="subWrap">
+        <p style="font-size:.72rem;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">Dự bị</p>
+        <div class="sub-card" id="subCard"></div>
+      </div>
     </div>
 
-    <p class="section-label">🎯 7 Đội bốc thăm</p>
-    <div class="teams-grid" id="teamsGrid"></div>
-
-    <div class="sub-wrap hidden" id="subWrap">
-      <p style="font-size:.72rem;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">Dự bị</p>
-      <div class="sub-card" id="subCard"></div>
-    </div>
   </div>
 
+  <div class="export-wrap hidden" id="exportWrap">
+    <button class="btn-export" id="btnExport">📷 Xuất ảnh bảng phân đội</button>
+  </div>
 </div>
 
 <footer>Bốc thăm công bằng & minh bạch · Mỗi đội có đủ các vị trí 🎯</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+// ── Data ──
 const CC  = [{n:'Duy Linh',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Hoàng Đức',p:'cc'},{n:'Dũng',p:'cc'},{n:'Trung Trực',p:'cc'},{n:'Hiếu Cá',p:'cc'}];
 const PC1 = [{n:'Định',p:'pc1'},{n:'Nghi',p:'pc1'},{n:'Yeng',p:'pc1'},{n:'Minh Mẫn',p:'pc1'},{n:'Thầy Tuấn',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'Ngọc cọp',p:'pc1'}];
 const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Lãnh',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Đạt đen',p:'c2'}];
 const PC2 = [{n:'Hùng teen',p:'pc2'},{n:'4 Vịt',p:'pc2'},{n:'Hoàng Huy',p:'pc2'},{n:'Công Chức',p:'pc2'},{n:'Xuân Tiến',p:'pc2'},{n:'Linh Koy',p:'pc2'}];
 const LB  = [{n:'Tuấn Bô',p:'lb'},{n:'Khoa',p:'lb'},{n:'Hiếu Raper',p:'lb'}];
 const LABEL = {cc:'CC',pc1:'PC1',pc2:'PC2',c2:'C2',lb:'LB'};
+const POS = [
+  {v:'cc',l:'CC – Chủ công'},{v:'pc1',l:'PC1 – Phụ công 1'},
+  {v:'pc2',l:'PC2 – Phụ công 2'},{v:'c2',l:'C2 – Chuyền 2'},{v:'lb',l:'LB – Libero'},
+];
+const PW = '6648';
 
-function shuffle(arr){
-  const a=[...arr];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
+const DEFAULT_CFG = {
+  main:[
+    {pos:'cc',name:'Thầy giáo Ly'},{pos:'c2',name:'A Quang'},
+    {pos:'pc2',name:'Vũ đệ'},{pos:'pc2',name:'LongCa'},
+  ],
+  subs:[{pos:'cc',name:''},{pos:'cc',name:''}]
+};
+
+// ── State ──
+let team8ConfigVisible = false;
+
+function loadCfg(){try{const s=localStorage.getItem('t8cfg');return s?JSON.parse(s):DEFAULT_CFG;}catch{return DEFAULT_CFG;}}
+function saveCfg(c){localStorage.setItem('t8cfg',JSON.stringify(c));}
+function isLocked(){return localStorage.getItem('drawLocked')==='1';}
+function setLocked(v){localStorage.setItem('drawLocked',v?'1':'0');}
+
+// ── Helpers ──
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function showToast(msg,isErr=false){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');
+  t.className='toast '+(isErr?'err':'ok');
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300);},2600);
 }
 
+// ── Lock UI ──
+function updateLockUI(){
+  const locked=isLocked();
+  const btn=document.getElementById('btnDraw');
+  const hint=document.getElementById('lockHint');
+  const hasResult=!document.getElementById('resultSection').classList.contains('hidden');
+  if(locked){
+    btn.disabled=true;
+    btn.innerHTML='🔒 Đã khóa';
+    hint.classList.remove('hidden');
+  } else {
+    btn.disabled=false;
+    btn.innerHTML=hasResult?'🔀 Bốc lại!':'🎲 Bốc thăm ngay!';
+    hint.classList.add('hidden');
+  }
+}
+
+// ── Draw ──
 function draw(){
+  if(isLocked()) return;
   const btn=document.getElementById('btnDraw');
   btn.classList.remove('shake');
   void btn.offsetWidth;
   btn.classList.add('shake');
-  btn.textContent='🔀 Bốc lại!';
 
-  const cc  = shuffle(CC);
-  const pc1 = shuffle(PC1);
-  const c2  = shuffle(C2);
-  const ext = shuffle([...PC2,...LB]);
-
-  const teams = Array.from({length:7},(_,i)=>({id:i+1,members:[]}));
-
+  const cc=shuffle(CC),pc1=shuffle(PC1),c2=shuffle(C2),ext=shuffle([...PC2,...LB]);
+  const teams=Array.from({length:7},(_,i)=>({id:i+1,members:[]}));
   for(let i=0;i<6;i++) teams[i].members.push(cc[i]);
   for(let i=0;i<7;i++) teams[i].members.push(pc1[i]);
   for(let i=0;i<7;i++) teams[i].members.push(c2[i]);
   for(let i=0;i<7;i++) teams[i].members.push(ext[i]);
   teams[6].members.push(ext[7]);
-  const sub = ext[8];
+  const sub=ext[8];
+  teams.forEach(t=>{t.members=shuffle(t.members);});
 
-  teams.forEach(t => { t.members = shuffle(t.members); });
-
-  const grid = document.getElementById('teamsGrid');
+  const grid=document.getElementById('teamsGrid');
   grid.innerHTML='';
+
+  // 7 đội random
   teams.forEach((team,idx)=>{
     const card=document.createElement('div');
     card.className='team-card pop';
@@ -176,26 +337,210 @@ function draw(){
         <span class="team-title">Đội ${team.id}</span>
       </div>
       <ul class="player-list">
-        ${team.members.map(m=>`<li class="player-row"><span class="pos ${m.p}">${LABEL[m.p]}</span>${m.n}</li>`).join('')}
+        ${team.members.map(m=>`<li class="player-row"><span class="pos ${m.p}">${LABEL[m.p]}</span>${esc(m.n)}</li>`).join('')}
       </ul>`;
     grid.appendChild(card);
   });
 
+  // Đội 8 cố định – thêm vào cuối lưới
+  const cfg=loadCfg();
+  const card8=document.createElement('div');
+  card8.className='team-card pop';
+  card8.style.animationDelay=`${7*.07}s`;
+  let mem8='';
+  cfg.main.forEach(p=>{
+    if(p.name.trim()) mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;
+  });
+  const activeSubs=(cfg.subs||[]).filter(s=>s.name.trim());
+  if(activeSubs.length){
+    mem8+=`<li class="player-row sub-sep">── Dự bị ──</li>`;
+    activeSubs.forEach(p=>{mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;});
+  }
+  card8.innerHTML=`
+    <div class="team-head">
+      <div class="team-num">8</div>
+      <span class="team-title">Đội 8</span>
+    </div>
+    <ul class="player-list">${mem8||'<li class="player-row" style="color:var(--muted);font-style:italic;font-size:.82rem">Chưa cấu hình</li>'}</ul>`;
+  grid.appendChild(card8);
+
+  // Dự bị từ đội random
   const subWrap=document.getElementById('subWrap');
-  const subCard=document.getElementById('subCard');
   if(sub){
-    subCard.innerHTML=`<span>Dự bị:</span><span class="pos ${sub.p}">${LABEL[sub.p]}</span><span>${sub.n}</span>`;
+    document.getElementById('subCard').innerHTML=`<span>Dự bị:</span><span class="pos ${sub.p}">${LABEL[sub.p]}</span><span>${esc(sub.n)}</span>`;
     subWrap.classList.remove('hidden');
   } else {
     subWrap.classList.add('hidden');
   }
 
-  document.getElementById('statPlayers').textContent = teams.reduce((s,t)=>s+t.members.length,0) + 4;
+  const t8n=cfg.main.filter(p=>p.name.trim()).length+(cfg.subs||[]).filter(p=>p.name.trim()).length;
+  document.getElementById('statPlayers').textContent=teams.reduce((s,t)=>s+t.members.length,0)+t8n;
   document.getElementById('resultSection').classList.remove('hidden');
+  document.getElementById('exportWrap').classList.remove('hidden');
+
+  setLocked(true);
+  updateLockUI();
   setTimeout(()=>document.getElementById('resultSection').scrollIntoView({behavior:'smooth',block:'start'}),150);
 }
 
+// ── Settings modal ──
+function buildSelect(val){
+  return `<select class="pos-sel">${POS.map(o=>`<option value="${o.v}"${o.v===val?' selected':''}>${o.l}</option>`).join('')}</select>`;
+}
+
+function buildLockAction(){
+  const wrap=document.getElementById('lockActionWrap');
+  if(isLocked()){
+    wrap.innerHTML=`<button class="action-btn locked-state" id="btnUnlock">🔒 Mở khóa để bốc thăm lại</button>`;
+    document.getElementById('btnUnlock').addEventListener('click',()=>{
+      setLocked(false);
+      updateLockUI();
+      buildLockAction();
+      showToast('🔓 Đã mở khóa! Có thể bốc thăm lại.');
+    });
+  } else {
+    wrap.innerHTML=`<div class="action-btn unlock" style="cursor:default;pointer-events:none">✅ Bốc thăm đã mở khóa</div>`;
+  }
+}
+
+function openSettings(){
+  // Reset về trạng thái auth
+  document.getElementById('authSection').classList.remove('hidden');
+  document.getElementById('postAuthSection').classList.add('hidden');
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwErr').classList.add('hidden');
+  team8ConfigVisible=false;
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+
+function closeSettings(){document.getElementById('settingsModal').classList.add('hidden');}
+
+function tryAuth(){
+  const pw=document.getElementById('pwInput').value;
+  if(pw===PW){
+    document.getElementById('authSection').classList.add('hidden');
+    document.getElementById('postAuthSection').classList.remove('hidden');
+    // Build lock action button
+    buildLockAction();
+    // Reset team8 config visibility
+    team8ConfigVisible=false;
+    document.getElementById('team8Config').classList.add('hidden');
+    document.getElementById('btnToggleTeam8').classList.remove('active');
+    document.getElementById('team8BtnLabel').textContent='Hiện cấu hình Đội 8';
+  } else {
+    document.getElementById('pwErr').classList.remove('hidden');
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+function toggleTeam8Config(){
+  const cfg=loadCfg();
+  team8ConfigVisible=!team8ConfigVisible;
+  const configDiv=document.getElementById('team8Config');
+  const btn=document.getElementById('btnToggleTeam8');
+  const lbl=document.getElementById('team8BtnLabel');
+
+  if(team8ConfigVisible){
+    // Build inputs
+    document.getElementById('mainInputs').innerHTML=cfg.main.map((p,i)=>`
+      <div class="pi-row">
+        <span class="pi-num">${i+1}</span>
+        ${buildSelect(p.pos||'cc')}
+        <input type="text" class="nm-input" value="${esc(p.name||'')}" placeholder="Cầu thủ ${i+1}...">
+      </div>`).join('');
+    const subs=cfg.subs&&cfg.subs.length?cfg.subs:[{pos:'cc',name:''},{pos:'cc',name:''}];
+    document.getElementById('subInputs').innerHTML=subs.map((p,i)=>`
+      <div class="pi-row">
+        <span class="pi-num">${i+1}</span>
+        ${buildSelect(p.pos||'cc')}
+        <input type="text" class="nm-input" value="${esc(p.name||'')}" placeholder="Dự bị ${i+1} (tùy chọn)...">
+      </div>`).join('');
+    configDiv.classList.remove('hidden');
+    btn.classList.add('active');
+    lbl.textContent='Ẩn cấu hình Đội 8';
+  } else {
+    configDiv.classList.add('hidden');
+    btn.classList.remove('active');
+    lbl.textContent='Hiện cấu hình Đội 8';
+  }
+}
+
+function saveSettings(){
+  const mainRows=document.querySelectorAll('#mainInputs .pi-row');
+  const subRows=document.querySelectorAll('#subInputs .pi-row');
+  const main=Array.from(mainRows).map(r=>({pos:r.querySelector('select').value,name:r.querySelector('input').value.trim()}));
+  const subs=Array.from(subRows).map(r=>({pos:r.querySelector('select').value,name:r.querySelector('input').value.trim()}));
+  if(main.some(p=>!p.name)){showToast('Vui lòng nhập đủ tên 4 cầu thủ chính!',true);return;}
+  saveCfg({main,subs});
+  closeSettings();
+  showToast('✅ Đã lưu cấu hình Đội 8!');
+}
+
+// ── Export image ──
+async function exportImage(){
+  const btn=document.getElementById('btnExport');
+  btn.disabled=true;
+  btn.innerHTML='⏳ Đang xuất ảnh...';
+
+  const area=document.getElementById('captureArea');
+  const header=document.getElementById('captureHeader');
+  const dateEl=document.getElementById('captureDate');
+  const now=new Date();
+  dateEl.textContent=`Ngày ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+  header.style.display='block';
+
+  // Tắt animation trước khi chụp
+  const noAnim=document.createElement('style');
+  noAnim.textContent='.team-card.pop{animation:none!important;opacity:1!important;transform:none!important;}';
+  document.head.appendChild(noAnim);
+  await new Promise(r=>setTimeout(r,80));
+
+  try{
+    const canvas=await html2canvas(area,{
+      backgroundColor:'#0f172a',
+      scale:2,
+      useCORS:true,
+      logging:false,
+      height:area.scrollHeight,
+      windowHeight:area.scrollHeight,
+      y:0,
+    });
+    noAnim.remove();
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    const d=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+    const downloads=await claude.use('downloads');
+    if(downloads){
+      await downloads.save({filename:`phan-doi-${d}.png`,data:blob});
+      showToast('📷 Đã lưu ảnh thành công!');
+    } else {
+      showToast('Tính năng tải ảnh không khả dụng ở đây.',true);
+    }
+  } catch(e){
+    noAnim.remove();
+    if(e.code==='declined') showToast('Đã hủy lưu ảnh.');
+    else showToast('Lỗi xuất ảnh: '+(e.message||e.code),true);
+  }
+
+  header.style.display='none';
+  btn.disabled=false;
+  btn.innerHTML='📷 Xuất ảnh bảng phân đội';
+}
+
+// ── Event listeners ──
 document.getElementById('btnDraw').addEventListener('click',draw);
+document.getElementById('btnGear').addEventListener('click',openSettings);
+document.getElementById('closeSettings').addEventListener('click',closeSettings);
+document.getElementById('cancelSettings').addEventListener('click',closeSettings);
+document.getElementById('btnAuth').addEventListener('click',tryAuth);
+document.getElementById('btnToggleTeam8').addEventListener('click',toggleTeam8Config);
+document.getElementById('saveSettings').addEventListener('click',saveSettings);
+document.getElementById('btnExport').addEventListener('click',exportImage);
+document.getElementById('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')tryAuth();});
+document.getElementById('settingsModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSettings();});
+
+// ── Init ──
+updateLockUI();
 </script>
 </body>
 </html>
