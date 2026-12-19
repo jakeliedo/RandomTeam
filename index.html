@@ -537,7 +537,9 @@ async function exportImage(){
   const header=document.getElementById('captureHeader');
   const dateEl=document.getElementById('captureDate');
   const now=new Date();
-  dateEl.textContent=`Ngày ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mm=String(now.getMinutes()).padStart(2,'0');
+  dateEl.textContent=`${hh}:${mm} · Ngày ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
   header.style.display='block';
 
   // Tắt animation trước khi chụp
