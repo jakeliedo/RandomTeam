@@ -374,7 +374,7 @@ function draw(){
         <span class="team-title">Đội ${team.id}</span>
       </div>
       <ul class="player-list">
-        ${team.members.map(m=>`<li class="player-row"><span class="pos ${m.p}">${LABEL[m.p]}</span>${esc(m.n)}</li>`).join('')}
+        ${[...team.members].sort((a,b)=>['cc','pc1','c2','pc2','lb'].indexOf(a.p)-['cc','pc1','c2','pc2','lb'].indexOf(b.p)).map(m=>`<li class="player-row"><span class="pos ${m.p}">${LABEL[m.p]}</span>${esc(m.n)}</li>`).join('')}
       </ul>`;
     grid.appendChild(card);
   });
