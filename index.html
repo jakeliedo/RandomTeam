@@ -222,11 +222,11 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
         <div class="stat"><div class="stat-n" id="statPlayers">0</div><div class="stat-l">Cầu thủ</div></div>
       </div>
       <div class="legend">
-        <div class="legend-item"><span class="pos cc">CC</span> Chủ công</div>
-        <div class="legend-item"><span class="pos pc1">PC1</span> Phụ công 1</div>
-        <div class="legend-item"><span class="pos pc2">PC2</span> Phụ công 2</div>
+        <div class="legend-item"><span class="pos cc">CB1</span> Công biên 1</div>
+        <div class="legend-item"><span class="pos pc1">CB2</span> Công biên 2</div>
+        <div class="legend-item"><span class="pos pc2">G3</span> Giữa 3</div>
         <div class="legend-item"><span class="pos c2">C2</span> Chuyền 2</div>
-        <div class="legend-item"><span class="pos lb">LB</span> Libero</div>
+        <div class="legend-item"><span class="pos lb">THỦ</span> Thủ</div>
       </div>
       <p class="section-label">🎯 8 Đội thi đấu</p>
       <div class="teams-grid" id="teamsGrid"></div>
@@ -248,24 +248,24 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 // ── Data ──
-const CC  = [{n:'Nghi',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Hoàng Đức',p:'cc'},{n:'Trung Trực',p:'cc'},{n:'Thầy giáo Ly',p:'cc'},{n:'Hiếu Cá',p:'cc'},{n:'Gia Quý',p:'cc'},{n:'Xuân Tiến',p:'cc'}];
-const PC1 = [{n:'Định',p:'pc1'},{n:'Vinh',p:'pc1'},{n:'Duy Linh',p:'pc1'},{n:'Linh Koy',p:'pc1'},{n:'Dũng',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'LongCa',p:'pc1'},{n:'Nghiêm',p:'pc1'}];
-const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'A Quang',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Đạt đen',p:'c2'},{n:'A Hùng CA',p:'c2'}];
-const PC2 = [{n:'Vũ đệ',p:'pc2'},{n:'Yeng',p:'pc2'},{n:'Thầy Tuấn',p:'pc2'},{n:'Minh Mẫn',p:'pc2'},{n:'Phúc',p:'pc2'},{n:'Ngọc cọp',p:'pc2'},{n:'Hùng teen',p:'pc2'},{n:'Công Chức',p:'pc2'}];
-const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải',p:'lb'},{n:'Lãnh',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'}];
-const LABEL = {cc:'CC',pc1:'PC1',pc2:'PC2',c2:'C2',lb:'LB'};
+const CC  = [{n:'Nghi',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Đức',p:'cc'},{n:'Trung Trực',p:'cc'},{n:'Thầy giáo Ly',p:'cc'},{n:'Hiếu Cá',p:'cc'},{n:'Gia Quý',p:'cc'},{n:'Xuân Tiến',p:'cc'}];
+const PC1 = [{n:'Định',p:'pc1'},{n:'Vinh',p:'pc1'},{n:'D Linh',p:'pc1'},{n:'Linh Koy',p:'pc1'},{n:'Dũng',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'Minh Mẫn',p:'pc1'},{n:'Công Chức',p:'pc1'}];
+const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'A Quang',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Lãnh',p:'c2'},{n:'A Hùng CA',p:'c2'}];
+const PC2 = [{n:'Yeng',p:'pc2'},{n:'Thầy Tuấn',p:'pc2'},{n:'Phúc',p:'pc2'},{n:'Ngọc cọp',p:'pc2'},{n:'Hùng teen',p:'pc2'},{n:'Đạt đen',p:'pc2'},{n:'Vũ',p:'pc2'},{n:'Đăng',p:'pc2'}];
+const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'},{n:'A Phương',p:'lb'},{n:'Nghiêm',p:'lb'},{n:'Huy HK',p:'lb'}];
+const LABEL = {cc:'CB1',pc1:'CB2',pc2:'G3',c2:'C2',lb:'THỦ'};
 const POS = [
-  {v:'cc',l:'CC – Chủ công'},{v:'pc1',l:'PC1 – Phụ công 1'},
-  {v:'pc2',l:'PC2 – Phụ công 2'},{v:'c2',l:'C2 – Chuyền 2'},{v:'lb',l:'LB – Libero'},
+  {v:'cc',l:'CB1 – Công biên 1'},{v:'pc1',l:'CB2 – Công biên 2'},
+  {v:'pc2',l:'G3 – Giữa 3'},{v:'c2',l:'C2 – Chuyền 2'},{v:'lb',l:'THỦ – Thủ'},
 ];
 const PW = '6648';
 
 const DEFAULT_CFG = {
   main:[
-    {pos:'cc',name:'Thầy giáo Ly'},{pos:'c2',name:'A Quang'},
-    {pos:'pc2',name:'Vũ đệ'},{pos:'pc2',name:'LongCa'},
+    {pos:'cc',name:''},{pos:'pc1',name:''},
+    {pos:'pc2',name:''},{pos:'c2',name:''},{pos:'lb',name:''},
   ],
-  subs:[{pos:'cc',name:''},{pos:'cc',name:''}]
+  subs:[]
 };
 
 // ── State ──
@@ -313,25 +313,19 @@ function draw(){
   void btn.offsetWidth;
   btn.classList.add('shake');
 
-  const cc=shuffle(CC),pc1=shuffle(PC1),c2=shuffle(C2),ext=shuffle([...PC2,...LB]);
+  const cc=shuffle(CC),pc1=shuffle(PC1),c2=shuffle(C2),pc2=shuffle(PC2),lb=shuffle(LB);
   const cfg=loadCfg();
   const hasTeam8=cfg.main.some(p=>p.name.trim());
   const numTeams=hasTeam8?7:8;
   const teams=Array.from({length:numTeams},(_,i)=>({id:i+1,members:[]}));
-  // CC + PC1 + C2 cho tất cả đội
+  // Mỗi đội nhận 1 người từ mỗi nhóm vị trí (5 người/đội)
   for(let i=0;i<numTeams;i++) teams[i].members.push(cc[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(pc1[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(c2[i]);
-  // PC2/LB: 7 đội × 2 = 14 (dùng hết pool); 8 đội × 1 = 8
-  for(let i=0;i<numTeams;i++) teams[i].members.push(ext[i]);
-  let sub=null;
-  if(hasTeam8){
-    // 5 người/đội: thêm slot thứ 5 từ ext
-    for(let i=0;i<numTeams;i++) teams[i].members.push(ext[numTeams+i]);
-    sub=ext[numTeams*2]||null;
-  } else {
-    sub=ext[numTeams]||null;
-  }
+  for(let i=0;i<numTeams;i++) teams[i].members.push(pc2[i]);
+  for(let i=0;i<numTeams;i++) teams[i].members.push(lb[i]);
+  // Dự bị: index 7 khi có 7 đội random (phần còn lại vào đội 8 cố định)
+  const sub=hasTeam8?(cc[7]||pc1[7]||c2[7]||pc2[7]||lb[7]||null):null;
   teams.forEach(t=>{t.members=shuffle(t.members);});
 
   const grid=document.getElementById('teamsGrid');
