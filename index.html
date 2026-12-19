@@ -561,35 +561,48 @@ async function exportImage(){
     const filename=`phan-doi-${d}.png`;
 
     const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    const url=URL.createObjectURL(blob);
     const file=new File([blob],filename,{type:'image/png'});
 
-    // Mobile: Web Share API → bảng chia sẻ native (có "Lưu vào ảnh")
+    // Thử Web Share API (Safari/Chrome mobile ngoài Zalo)
     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:'Phân đội bóng chuyền 4-4'});
-    } else {
-      // Desktop: fallback download
-      const downloads=typeof claude!=='undefined'?await claude.use('downloads'):null;
-      if(downloads){
-        await downloads.save({filename,data:blob});
-      } else {
-        const url=URL.createObjectURL(blob);
-        const link=document.createElement('a');
-        link.download=filename;
-        link.href=url;
-        link.click();
+      try{
+        await navigator.share({files:[file],title:'Phân đội bóng chuyền 4-4'});
         URL.revokeObjectURL(url);
+      } catch(e2){
+        if(e2.name==='AbortError'){URL.revokeObjectURL(url);showToast('Đã hủy.');}
+        else showImageOverlay(url); // Share thất bại → hiện overlay
       }
+    } else {
+      // Zalo/WebView/Desktop: hiện ảnh để nhấn giữ lưu
+      showImageOverlay(url);
     }
-    showToast('📷 Đã lưu ảnh thành công!');
+    showToast('📷 Nhấn giữ ảnh để lưu!');
   } catch(e){
     noAnim.remove();
-    if(e.name==='AbortError'||e.code==='declined') showToast('Đã hủy lưu ảnh.');
-    else showToast('Lỗi xuất ảnh: '+(e.message||e.code),true);
+    showToast('Lỗi xuất ảnh: '+(e.message||e),true);
   }
 
   header.style.display='none';
   btn.disabled=false;
   btn.innerHTML='📷 Xuất ảnh bảng phân đội';
+}
+
+function showImageOverlay(url){
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:14px';
+  const hint=document.createElement('p');
+  hint.textContent='👇 Nhấn giữ vào ảnh → Lưu vào thư viện';
+  hint.style.cssText='color:#f1f5f9;font-size:.9rem;text-align:center;font-weight:600';
+  const img=document.createElement('img');
+  img.src=url;
+  img.style.cssText='max-width:100%;max-height:75vh;border-radius:10px;box-shadow:0 0 40px rgba(0,0,0,.6)';
+  const closeBtn=document.createElement('button');
+  closeBtn.textContent='✕  Đóng';
+  closeBtn.style.cssText='padding:9px 28px;background:rgba(255,255,255,.12);color:#f1f5f9;border:1px solid rgba(255,255,255,.2);border-radius:100px;cursor:pointer;font-size:.9rem';
+  closeBtn.onclick=()=>{ov.remove();URL.revokeObjectURL(url);};
+  ov.append(hint,img,closeBtn);
+  document.body.appendChild(ov);
 }
 
 // ── Event listeners ──
