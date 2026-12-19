@@ -121,6 +121,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .nm-input{flex:1;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.87rem;min-width:0}
 .nm-input:focus{outline:none;border-color:var(--accent)}
 .nm-input::placeholder{color:var(--muted)}
+.nm-select{flex:1;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.87rem;min-width:0;cursor:pointer}
+.nm-select:focus{outline:none;border-color:var(--accent)}
+.nm-select option[value=""]{color:var(--muted)}
 .btn-save{padding:10px 22px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#0f172a;border:none;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .15s}
 .btn-save:hover{transform:translateY(-1px)}
 .btn-cancel{padding:10px 18px;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--border);border-radius:10px;font-size:.88rem;cursor:pointer;transition:background .2s}
@@ -187,7 +190,7 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
         <!-- Team 8 config (hidden by default) -->
         <div id="team8Config" class="hidden" style="margin-top:14px">
           <p class="section-label" style="margin-bottom:4px">⚡ Cầu thủ cố định – Đội 8</p>
-          <p style="font-size:.74rem;color:var(--muted);text-align:center;margin-bottom:8px">4 người chính (bắt buộc) · Dự bị có thể để trống</p>
+          <p style="font-size:.74rem;color:var(--muted);text-align:center;margin-bottom:8px">5 người chính (bắt buộc) · Dự bị có thể để trống</p>
           <div class="grp-label" style="margin-top:14px">Chính thức</div>
           <div id="mainInputs"></div>
           <div class="grp-label">Dự bị (tùy chọn)</div>
@@ -427,6 +430,30 @@ function buildSelect(val){
   return `<select class="pos-sel">${POS.map(o=>`<option value="${o.v}"${o.v===val?' selected':''}>${o.l}</option>`).join('')}</select>`;
 }
 
+function getPlayersForPos(pos){
+  const map={cc:CC,pc1:PC1,c2:C2,pc2:PC2,lb:[...LB,STANDBY]};
+  return map[pos]||CC;
+}
+
+function buildNameSelect(pos,selected){
+  const players=getPlayersForPos(pos);
+  const opts=`<option value="">— Chọn cầu thủ —</option>`+
+    players.map(p=>`<option value="${esc(p.n)}"${p.n===selected?' selected':''}>${esc(p.n)}</option>`).join('');
+  return `<select class="nm-select">${opts}</select>`;
+}
+
+function wirePosSel(container){
+  container.addEventListener('change',e=>{
+    if(e.target.classList.contains('pos-sel')){
+      const row=e.target.closest('.pi-row');
+      const old=row.querySelector('.nm-select');
+      const tmp=document.createElement('div');
+      tmp.innerHTML=buildNameSelect(e.target.value,'');
+      old.replaceWith(tmp.firstElementChild);
+    }
+  });
+}
+
 function buildLockAction(){
   const wrap=document.getElementById('lockActionWrap');
   if(isLocked()){
@@ -482,19 +509,23 @@ function toggleTeam8Config(){
 
   if(team8ConfigVisible){
     // Build inputs
-    document.getElementById('mainInputs').innerHTML=cfg.main.map((p,i)=>`
+    const mainEl=document.getElementById('mainInputs');
+    mainEl.innerHTML=cfg.main.map((p,i)=>`
       <div class="pi-row">
         <span class="pi-num">${i+1}</span>
         ${buildSelect(p.pos||'cc')}
-        <input type="text" class="nm-input" value="${esc(p.name||'')}" placeholder="Cầu thủ ${i+1}...">
+        ${buildNameSelect(p.pos||'cc',p.name||'')}
       </div>`).join('');
+    wirePosSel(mainEl);
     const subs=cfg.subs&&cfg.subs.length?cfg.subs:[{pos:'cc',name:''},{pos:'cc',name:''}];
-    document.getElementById('subInputs').innerHTML=subs.map((p,i)=>`
+    const subEl=document.getElementById('subInputs');
+    subEl.innerHTML=subs.map((p,i)=>`
       <div class="pi-row">
         <span class="pi-num">${i+1}</span>
         ${buildSelect(p.pos||'cc')}
-        <input type="text" class="nm-input" value="${esc(p.name||'')}" placeholder="Dự bị ${i+1} (tùy chọn)...">
+        ${buildNameSelect(p.pos||'cc',p.name||'')}
       </div>`).join('');
+    wirePosSel(subEl);
     configDiv.classList.remove('hidden');
     btn.classList.add('active');
     lbl.textContent='Ẩn cấu hình Đội 8';
@@ -508,9 +539,9 @@ function toggleTeam8Config(){
 function saveSettings(){
   const mainRows=document.querySelectorAll('#mainInputs .pi-row');
   const subRows=document.querySelectorAll('#subInputs .pi-row');
-  const main=Array.from(mainRows).map(r=>({pos:r.querySelector('select').value,name:r.querySelector('input').value.trim()}));
-  const subs=Array.from(subRows).map(r=>({pos:r.querySelector('select').value,name:r.querySelector('input').value.trim()}));
-  if(main.some(p=>!p.name)){showToast('Vui lòng nhập đủ tên 4 cầu thủ chính!',true);return;}
+  const main=Array.from(mainRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
+  const subs=Array.from(subRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
+  if(main.some(p=>!p.name)){showToast('Vui lòng chọn đủ cầu thủ chính!',true);return;}
   saveCfg({main,subs});
   closeSettings();
   showToast('✅ Đã lưu cấu hình Đội 8!');
