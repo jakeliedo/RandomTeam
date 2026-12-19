@@ -392,7 +392,7 @@ function draw(){
       } else {
         // Slot trống: dùng người dư (pool có 8 người, 7 đã dùng → index 7)
         const spare=pools[pos][7];
-        if(spare) mem8+=`<li class="player-row"><span class="pos ${spare.p}">${LABEL[spare.p]}</span>${esc(spare.n)} <span style="font-size:.6rem;opacity:.5">(random)</span></li>`;
+        if(spare) mem8+=`<li class="player-row"><span class="pos ${spare.p}">${LABEL[spare.p]}</span>${esc(spare.n)}</li>`;
       }
       t8n++;
     });
