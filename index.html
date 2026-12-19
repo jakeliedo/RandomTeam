@@ -327,10 +327,20 @@ function draw(){
   btn.classList.add('shake');
 
   const cc=shuffle(CC),pc1=shuffle(PC1),c2=shuffle(C2),pc2=shuffle(PC2),lb=shuffle(LB);
+
+  // Quy luật: A Hùng CA không được xếp chung với Thầy Tuấn, Đăng hoặc Ngọc cọp
+  const AHUNG_FORBIDDEN = ['Thầy Tuấn','Đăng','Ngọc cọp'];
   const cfg=loadCfg();
   const hasTeam8=cfg.main.some(p=>p.name.trim());
   const numTeams=hasTeam8?7:8;
   const teams=Array.from({length:numTeams},(_,i)=>({id:i+1,members:[]}));
+  // Áp dụng quy luật: swap G3 nếu A Hùng CA bị ghép với người bị cấm
+  const aHungIdx = c2.findIndex(p => p.n === 'A Hùng CA');
+  if (aHungIdx >= 0 && aHungIdx < numTeams && AHUNG_FORBIDDEN.includes(pc2[aHungIdx].n)) {
+    const swapIdx = pc2.findIndex((p, i) => i !== aHungIdx && i < numTeams && !AHUNG_FORBIDDEN.includes(p.n));
+    if (swapIdx >= 0) [pc2[aHungIdx], pc2[swapIdx]] = [pc2[swapIdx], pc2[aHungIdx]];
+  }
+
   // Mỗi đội nhận 1 người từ mỗi nhóm vị trí (5 người/đội)
   for(let i=0;i<numTeams;i++) teams[i].members.push(cc[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(pc1[i]);
