@@ -184,12 +184,12 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
 
         <!-- Toggle team 8 config -->
         <button class="action-btn team8-btn" id="btnToggleTeam8">
-          <span>👁</span><span id="team8BtnLabel">Hiện cấu hình Đội 8</span>
+          <span>👁</span><span id="team8BtnLabel">Hiện Trang 1</span>
         </button>
 
         <!-- Team 8 config (hidden by default) -->
         <div id="team8Config" class="hidden" style="margin-top:14px">
-          <p class="section-label" style="margin-bottom:4px">⚡ Cầu thủ cố định – Đội 8</p>
+          <p class="section-label" style="margin-bottom:4px">⚡ Cầu thủ cố định – Trang 1</p>
           <p style="font-size:.74rem;color:var(--muted);text-align:center;margin-bottom:8px">Chọn cầu thủ cố định · Ô trống sẽ được random</p>
           <div class="grp-label" style="margin-top:14px">Chính thức</div>
           <div id="mainInputs"></div>
@@ -346,6 +346,8 @@ function draw(){
   const lb =shuffle(filterPool(LB, 'lb'));
 
   const teams=Array.from({length:numTeams},(_,i)=>({id:i+1,members:[]}));
+  let fixedSlot=null;
+  if(hasTeam8){const slots=shuffle([1,2,3,4,5,6,7,8]);teams.forEach((t,i)=>t.id=slots[i]);fixedSlot=slots[7];}
 
   // Quy luật ẩn: A Hùng CA không xếp chung Thầy Tuấn / Đăng / Ngọc cọp
   const aHungIdx=c2.findIndex(p=>p.n==='A Hùng CA');
@@ -364,10 +366,10 @@ function draw(){
 
   const grid=document.getElementById('teamsGrid');
   grid.innerHTML='';
-  teams.forEach((team,idx)=>{
+  const allCards=[];
+  teams.forEach((team)=>{
     const card=document.createElement('div');
     card.className='team-card pop';
-    card.style.animationDelay=`${idx*.07}s`;
     card.innerHTML=`
       <div class="team-head">
         <div class="team-num">${team.id}</div>
@@ -376,7 +378,7 @@ function draw(){
       <ul class="player-list">
         ${[...team.members].sort((a,b)=>['cc','pc1','c2','pc2','lb'].indexOf(a.p)-['cc','pc1','c2','pc2','lb'].indexOf(b.p)).map(m=>`<li class="player-row"><span class="pos ${m.p}">${LABEL[m.p]}</span>${esc(m.n)}</li>`).join('')}
       </ul>`;
-    grid.appendChild(card);
+    allCards.push({id:team.id,el:card});
   });
 
   // Đội 8: slot cấu hình sẵn + slot trống → lấy người dư từ pool (index 7)
@@ -401,18 +403,19 @@ function draw(){
       mem8+=`<li class="player-row sub-sep">── Dự bị ──</li>`;
       activeSubs.forEach(p=>{mem8+=`<li class="player-row"><span class="pos ${esc(p.pos)}">${LABEL[p.pos]}</span>${esc(p.name)}</li>`;});
     }
+    const t8id=fixedSlot!==null?fixedSlot:8;
     const card8=document.createElement('div');
     card8.className='team-card pop';
-    card8.style.animationDelay=`${7*.07}s`;
     card8.innerHTML=`
       <div class="team-head">
-        <div class="team-num">8</div>
-        <span class="team-title">Đội 8</span>
+        <div class="team-num">${t8id}</div>
+        <span class="team-title">Đội ${t8id}</span>
       </div>
       <ul class="player-list">${mem8}</ul>`;
-    grid.appendChild(card8);
+    allCards.push({id:t8id,el:card8});
     totalTeams=8;
   }
+  allCards.sort((a,b)=>a.id-b.id).forEach((item,idx)=>{item.el.style.animationDelay=`${idx*.07}s`;grid.appendChild(item.el);});
 
   // Ẩn dự bị (không còn người thừa vì pool đã lọc đúng)
   document.getElementById('subWrap').classList.add('hidden');
@@ -497,7 +500,7 @@ function tryAuth(){
     team8ConfigVisible=false;
     document.getElementById('team8Config').classList.add('hidden');
     document.getElementById('btnToggleTeam8').classList.remove('active');
-    document.getElementById('team8BtnLabel').textContent='Hiện cấu hình Đội 8';
+    document.getElementById('team8BtnLabel').textContent='Hiện Trang 1';
   } else {
     document.getElementById('pwErr').classList.remove('hidden');
     document.getElementById('pwInput').value='';
@@ -533,11 +536,11 @@ function toggleTeam8Config(){
     wirePosSel(subEl);
     configDiv.classList.remove('hidden');
     btn.classList.add('active');
-    lbl.textContent='Ẩn cấu hình Đội 8';
+    lbl.textContent='Ẩn Trang 1';
   } else {
     configDiv.classList.add('hidden');
     btn.classList.remove('active');
-    lbl.textContent='Hiện cấu hình Đội 8';
+    lbl.textContent='Hiện Trang 1';
   }
 }
 
@@ -546,10 +549,10 @@ function saveSettings(){
   const subRows=document.querySelectorAll('#subInputs .pi-row');
   const main=Array.from(mainRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
   const subs=Array.from(subRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
-  if(main.filter(p=>p.name).length<2){showToast('Vui lòng chọn ít nhất 2 cầu thủ cho Đội 8!',true);return;}
+  if(main.filter(p=>p.name).length<2){showToast('Vui lòng chọn ít nhất 2 cầu thủ!',true);return;}
   saveCfg({main,subs});
   closeSettings();
-  showToast('✅ Đã lưu cấu hình Đội 8!');
+  showToast('✅ Đã lưu cấu hình Trang 1!');
 }
 
 // ── Export image ──
