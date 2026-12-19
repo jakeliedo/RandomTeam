@@ -546,7 +546,7 @@ function saveSettings(){
   const subRows=document.querySelectorAll('#subInputs .pi-row');
   const main=Array.from(mainRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
   const subs=Array.from(subRows).map(r=>({pos:r.querySelector('.pos-sel').value,name:r.querySelector('.nm-select').value}));
-  if(!main.some(p=>p.name)){showToast('Vui lòng chọn ít nhất 1 cầu thủ cho Đội 8!',true);return;}
+  if(main.filter(p=>p.name).length<2){showToast('Vui lòng chọn ít nhất 2 cầu thủ cho Đội 8!',true);return;}
   saveCfg({main,subs});
   closeSettings();
   showToast('✅ Đã lưu cấu hình Đội 8!');
