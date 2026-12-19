@@ -276,7 +276,22 @@ const CB2_POOL_T8 = ['Công Chức','Minh Mẫn','Linh Koy','Huy HK','Quan xikut
 // ── State ──
 let team8ConfigVisible = false;
 
-function loadCfg(){try{const s=localStorage.getItem('t8cfg');return s?JSON.parse(s):DEFAULT_CFG;}catch{return DEFAULT_CFG;}}
+function loadCfg(){
+  try{
+    const s=localStorage.getItem('t8cfg');
+    if(!s) return JSON.parse(JSON.stringify(DEFAULT_CFG));
+    const c=JSON.parse(s);
+    if(!c||!Array.isArray(c.main)) return JSON.parse(JSON.stringify(DEFAULT_CFG));
+    // Migrate format cũ (5 slot) → format mới (1 slot lb)
+    if(c.main.length!==1||c.main[0]?.pos!=='lb'){
+      const lbSlot=c.main.find(p=>p.pos==='lb');
+      const migrated={main:[{pos:'lb',name:lbSlot?.name?.trim()||''}],subs:[]};
+      saveCfg(migrated);
+      return migrated;
+    }
+    return c;
+  }catch{return JSON.parse(JSON.stringify(DEFAULT_CFG));}
+}
 function saveCfg(c){localStorage.setItem('t8cfg',JSON.stringify(c));}
 function isLocked(){return localStorage.getItem('drawLocked')==='1';}
 function setLocked(v){localStorage.setItem('drawLocked',v?'1':'0');}
