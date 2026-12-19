@@ -355,7 +355,7 @@ function draw(){
   const fixedSlot=slots[7];
 
   // Quy luật ẩn: A Hùng CA không xếp chung Thầy Tuấn / Đăng / Ngọc cọp
-  const aHungIdx=c2.findIndex(p=>p.n==='A Hùng CA');
+  const aHungIdx=lb.findIndex(p=>p.n==='A Hùng CA');
   if(aHungIdx>=0&&aHungIdx<numTeams&&AHUNG_FORBIDDEN.includes(pc2[aHungIdx].n)){
     const swapIdx=pc2.findIndex((p,i)=>i!==aHungIdx&&i<numTeams&&!AHUNG_FORBIDDEN.includes(p.n));
     if(swapIdx>=0)[pc2[aHungIdx],pc2[swapIdx]]=[pc2[swapIdx],pc2[aHungIdx]];
