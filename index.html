@@ -238,6 +238,18 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
 
   </div>
 
+  <!-- LongCa: luôn hiển thị, ngoài bốc thăm -->
+  <div style="text-align:center;padding:0 16px 40px">
+    <p style="font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">🔁 Dự phòng linh hoạt</p>
+    <div class="sub-card" style="flex-direction:column;gap:6px;padding:16px 28px;border-color:rgba(167,139,250,.4)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="pos lb">THỦ</span>
+        <span style="font-weight:600;font-size:.95rem">LongCa</span>
+      </div>
+      <p style="font-size:.72rem;color:var(--muted);max-width:260px;line-height:1.5">Không tham gia bốc thăm — chỉ ghép vào đội nào có thay đổi nhân sự</p>
+    </div>
+  </div>
+
   <div class="export-wrap hidden" id="exportWrap">
     <button class="btn-export" id="btnExport">📷 Xuất ảnh bảng phân đội</button>
   </div>
@@ -252,7 +264,8 @@ const CC  = [{n:'Nghi',p:'cc'},{n:'Duy Phan',p:'cc'},{n:'Đức',p:'cc'},{n:'Tru
 const PC1 = [{n:'Định',p:'pc1'},{n:'Huy HK',p:'pc1'},{n:'Duy Linh',p:'pc1'},{n:'Linh Koy',p:'pc1'},{n:'Dũng',p:'pc1'},{n:'Quan xikut',p:'pc1'},{n:'Minh Mẫn',p:'pc1'},{n:'Công Chức',p:'pc1'}];
 const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Huy barca',p:'c2'},{n:'Hào Lật',p:'c2'},{n:'A Quang',p:'c2'},{n:'Hoàng Hải',p:'c2'},{n:'Vinh',p:'c2'},{n:'A Hùng CA',p:'c2'}];
 const PC2 = [{n:'Yeng',p:'pc2'},{n:'Thầy Tuấn',p:'pc2'},{n:'Phúc',p:'pc2'},{n:'Ngọc cọp',p:'pc2'},{n:'Hùng teen',p:'pc2'},{n:'Đạt đen',p:'pc2'},{n:'Lâm Vũ',p:'pc2'},{n:'Đăng',p:'pc2'}];
-const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải ACB',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'},{n:'A Phương',p:'lb'},{n:'LongCa',p:'lb'},{n:'Nghiêm',p:'lb'},{n:'Lãnh',p:'lb'}];
+const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải ACB',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'},{n:'A Phương',p:'lb'},{n:'Nghiêm',p:'lb'},{n:'Lãnh',p:'lb'}];
+const STANDBY = {n:'LongCa',p:'lb'}; // Dự phòng: chỉ ghép khi có đội thiếu nhân sự
 const LABEL = {cc:'CB1',pc1:'CB2',pc2:'G3',c2:'C2',lb:'THỦ'};
 const POS = [
   {v:'cc',l:'CB1 – Công biên 1'},{v:'pc1',l:'CB2 – Công biên 2'},
@@ -324,8 +337,8 @@ function draw(){
   for(let i=0;i<numTeams;i++) teams[i].members.push(c2[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(pc2[i]);
   for(let i=0;i<numTeams;i++) teams[i].members.push(lb[i]);
-  // Dự bị: index 7 khi 7 đội, hoặc lb[8] khi 8 đội (Thủ có 9 người)
-  const sub=hasTeam8?(cc[7]||pc1[7]||c2[7]||pc2[7]||lb[7]||null):(lb[numTeams]||null);
+  // Dự bị: index 7 khi có 7 đội random (phần còn lại của từng nhóm)
+  const sub=hasTeam8?(cc[7]||pc1[7]||c2[7]||pc2[7]||lb[7]||null):null;
   teams.forEach(t=>{t.members=shuffle(t.members);});
 
   const grid=document.getElementById('teamsGrid');
