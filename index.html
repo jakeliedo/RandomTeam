@@ -218,7 +218,7 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
         <div class="stat"><div class="stat-n" id="statPlayers">0</div><div class="stat-l">Cầu thủ</div></div>
       </div>
       <div class="legend">
-        <div class="legend-item"><span class="pos cc">CB1</span> Công biên 1</div>
+        <div class="legend-item"><span class="pos cc">CB4</span> Công biên 4</div>
         <div class="legend-item"><span class="pos pc1">CB2</span> Công biên 2</div>
         <div class="legend-item"><span class="pos pc2">G3</span> Giữa 3</div>
         <div class="legend-item"><span class="pos c2">C2</span> Chuyền 2</div>
@@ -262,9 +262,9 @@ const C2  = [{n:'Ngọc Tóc dài',p:'c2'},{n:'Tân em',p:'c2'},{n:'Huy barca',p
 const PC2 = [{n:'Yeng',p:'pc2'},{n:'Thầy Tuấn',p:'pc2'},{n:'Phúc',p:'pc2'},{n:'Ngọc cọp',p:'pc2'},{n:'Hùng teen',p:'pc2'},{n:'Đạt đen',p:'pc2'},{n:'Lâm Vũ',p:'pc2'},{n:'Đăng',p:'pc2'}];
 const LB  = [{n:'Khoa',p:'lb'},{n:'A Hải ACB',p:'lb'},{n:'Hoàng Huy',p:'lb'},{n:'A Ba Tâm',p:'lb'},{n:'Hiếu Raper',p:'lb'},{n:'A Phương',p:'lb'},{n:'A Hùng CA',p:'lb'},{n:'Lãnh',p:'lb'}];
 const STANDBY = {n:'LongCa',p:'lb'}; // Dự phòng: chỉ ghép khi có đội thiếu nhân sự
-const LABEL = {cc:'CB1',pc1:'CB2',pc2:'G3',c2:'C2',lb:'THỦ'};
+const LABEL = {cc:'CB4',pc1:'CB2',pc2:'G3',c2:'C2',lb:'THỦ'};
 const POS = [
-  {v:'cc',l:'CB1 – Công biên 1'},{v:'pc1',l:'CB2 – Công biên 2'},
+  {v:'cc',l:'CB4 – Công biên 4'},{v:'pc1',l:'CB2 – Công biên 2'},
   {v:'pc2',l:'G3 – Giữa 3'},{v:'c2',l:'C2 – Chuyền 2'},{v:'lb',l:'THỦ – Thủ'},
 ];
 const PW = '6648';
@@ -337,7 +337,7 @@ function draw(){
   const cfg=loadCfg();
   const numTeams=7;
 
-  // Đội cố định: CB1/C2/G3 hardcoded, CB2 random từ pool riêng, THỦ từ cfg hoặc pool dư
+  // Đội cố định: CB4/C2/G3 hardcoded, CB2 random từ pool riêng, THỦ từ cfg hoặc pool dư
   const t8cb2=shuffle([...CB2_POOL_T8])[0];
   const LB_NAMES=new Set([...LB.map(p=>p.n),STANDBY.n]);
   const t8thu_raw=(cfg.main[0]?.name?.trim())||null;
@@ -386,7 +386,7 @@ function draw(){
     allCards.push({id:team.id,el:card});
   });
 
-  // Đội cố định: CB1/C2/G3 hardcoded, CB2 random, THỦ từ cfg hoặc pool dư
+  // Đội cố định: CB4/C2/G3 hardcoded, CB2 random, THỦ từ cfg hoặc pool dư
   {
     const t8thu_name=t8thu||lb[7]?.n||'';
     const t8members=[
