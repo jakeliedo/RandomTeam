@@ -150,7 +150,7 @@ footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:.72rem;b
   <p>Giải đấu 4-4 &nbsp;·&nbsp; 8 đội thi đấu &nbsp;·&nbsp; Phân đội theo vị trí</p>
   <br>
   <button class="btn-draw" id="btnDraw">🎲 Bốc thăm ngay!</button>
-  <p class="lock-hint hidden" id="lockHint">🔒 Vào ⚙ Cài đặt để mở khóa bốc thăm lại</p>
+  <p class="lock-hint hidden" id="lockHint"></p>
 </div>
 
 <!-- Settings Modal -->
@@ -375,7 +375,7 @@ function draw(){
 
   // Đội 8: nếu có cấu hình → thêm vào cuối lưới; nếu trống → random như các đội kia
   const mainPlayers=cfg.main.filter(p=>p.name.trim());
-  let totalTeams=7, t8n=0;
+  let totalTeams=numTeams, t8n=0;
 
   if(mainPlayers.length>0){
     // Có cấu hình → thêm card đội 8
@@ -414,7 +414,7 @@ function draw(){
 
   // Cập nhật stats và nhãn theo số đội thực tế
   document.querySelector('#resultSection .stat-n').textContent=totalTeams;
-  document.getElementById('statPerTeam').textContent=hasTeam8?5:4;
+  document.getElementById('statPerTeam').textContent=5;
   document.getElementById('statPlayers').textContent=teams.reduce((s,t)=>s+t.members.length,0)+t8n;
   document.querySelector('#resultSection .section-label').textContent=`🎯 ${totalTeams} Đội thi đấu`;
   document.getElementById('resultSection').classList.remove('hidden');
