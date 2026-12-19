@@ -324,7 +324,9 @@ function draw(){
 
   // Đội cố định: CB1/C2/G3 hardcoded, CB2 random từ pool riêng, THỦ từ cfg hoặc pool dư
   const t8cb2=shuffle([...CB2_POOL_T8])[0];
-  const t8thu=(cfg.main[0]?.name?.trim())||null;
+  const LB_NAMES=new Set([...LB.map(p=>p.n),STANDBY.n]);
+  const t8thu_raw=(cfg.main[0]?.name?.trim())||null;
+  const t8thu=(t8thu_raw&&LB_NAMES.has(t8thu_raw))?t8thu_raw:null;
 
   const cc =shuffle(CC.filter(p=>p.n!==FIXED_T8.cc));
   const pc1=shuffle(PC1.filter(p=>p.n!==t8cb2));
